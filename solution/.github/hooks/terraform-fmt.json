@@ -1,0 +1,11 @@
+{
+    "hooks": {
+        "Stop": [
+            {
+                "type": "command",
+                "command": "terraform fmt -recursive",
+                "timeout": 10
+            }
+        ]
+    }
+}

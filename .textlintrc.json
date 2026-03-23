@@ -1,0 +1,69 @@
+{
+    "filters": {
+        "comments": true,
+        "node-types": {
+            "nodeTypes": [
+                "CodeBlock",
+                "Code",
+                "Html",
+                "Link",
+                "Image",
+                "BlockQuote"
+            ]
+        }
+    },
+    "rules": {
+        "preset-ja-technical-writing": {
+            "sentence-length": {
+                "max": 150
+            },
+            "max-ten": {
+                "max": 5
+            },
+            "no-doubled-joshi": {
+                "strict": false,
+                "allow": [
+                    "も",
+                    "や",
+                    "の",
+                    "で",
+                    "は",
+                    "と",
+                    "が",
+                    "に",
+                    "を"
+                ]
+            },
+            "no-double-negative-ja": true,
+            "no-dropping-the-ra": true,
+            "no-mix-dearu-desumasu": {
+                "preferInHeader": "",
+                "preferInBody": "ですます",
+                "preferInList": "",
+                "strict": false
+            },
+            "ja-no-mixed-period": {
+                "periodMark": "。",
+                "allowPeriodMarks": [
+                    "」",
+                    "）",
+                    "！",
+                    "？",
+                    "】"
+                ],
+                "allowEmojiAtEnd": false,
+                "forceAppendPeriod": false
+            },
+            "no-exclamation-question-mark": false,
+            "ja-no-weak-phrase": false,
+            "ja-no-successive-word": true,
+            "ja-no-abusage": true,
+            "no-doubled-conjunction": true,
+            "no-doubled-conjunctive-particle-ga": true,
+            "no-nfd": true,
+            "no-invalid-control-character": true,
+            "arabic-kanji-numbers": false
+        },
+        "preset-jtf-style": false
+    }
+}

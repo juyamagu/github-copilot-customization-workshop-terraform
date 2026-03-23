@@ -1,0 +1,133 @@
+<mxfile host="app.diagrams.net" agent="agent" version="26.0.0">
+  <diagram name="workflow" id="workflow">
+    <mxGraphModel dx="1200" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="880" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ① Issue 作成（GitHub） -->
+        <mxCell id="step0" value="&lt;b&gt;① Issue 作成&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;リーダーが要件を起票&lt;br&gt;GitHub Copilot Chat で構造化&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;arcSize=12;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="20" width="300" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Issue → ローカル 矢印 -->
+        <mxCell id="issue-to-local" value="開発者が着手" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#333333;fontSize=11;fontStyle=1;" edge="1" source="step0" target="local-group" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ローカル（VS Code）グループ -->
+        <mxCell id="local-group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=8;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="880" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="local-label" value="&lt;b&gt;ローカル（VS Code） — 開発者&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="340" y="128" width="280" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ② Issue 確認 & 計画 -->
+        <mxCell id="step2" value="&lt;b&gt;② Issue 確認 &amp;amp; 計画&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;GitHub MCP で Issue 取得&lt;br&gt;Plan エージェントで計画&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="175" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ③ ブランチ & 実装 -->
+        <mxCell id="step3" value="&lt;b&gt;③ ブランチ &amp;amp; 実装&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;gh issue develop + Agent Mode&lt;br&gt;カスタマイズで自動生成&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="175" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ④ ローカルレビュー -->
+        <mxCell id="step4" value="&lt;b&gt;④ ローカルレビュー&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;/terraform-review&lt;br&gt;レビューエージェント&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="175" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ⑤ PR 作成 -->
+        <mxCell id="step5" value="&lt;b&gt;⑤ PR 作成&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;GitHub MCP / gh pr create&lt;br&gt;Closes #N + 説明文自動生成&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="175" width="210" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ローカルの矢印 -->
+        <mxCell id="arr2-3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step2" target="step3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr3-4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step3" target="step4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr4-5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step4" target="step5" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ツールラベル -->
+        <mxCell id="tools-note" value="&lt;font style=&quot;font-size:10px&quot;&gt;copilot-instructions.md / skills / hooks / GitHub MCP Server が自動適用&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="560" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- git push → PR 矢印 -->
+        <mxCell id="push-arrow" value="git push → PR" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeWidth=3;strokeColor=#333333;fontSize=13;fontStyle=1;" edge="1" source="local-group" target="remote-group" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- リモート（GitHub）グループ -->
+        <mxCell id="remote-group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=8;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="880" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="remote-label" value="&lt;b&gt;リモート（GitHub）&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="380" y="468" width="200" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ⑥ CI -->
+        <mxCell id="step6" value="&lt;b&gt;⑥ CI: GitHub Actions&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Unit Tests + Plan/Apply&lt;br&gt;plan 結果を PR コメント&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="515" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ⑦ Code Review -->
+        <mxCell id="step7" value="&lt;b&gt;⑦ Code Review&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Copilot Code Review（自動）&lt;br&gt;+ 人間レビューア&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="515" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- マージ → Apply -->
+        <mxCell id="merge" value="&lt;b&gt;✅ マージ → Apply&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;production 承認後&lt;br&gt;Issue 自動クローズ&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b9e0a5;strokeColor=#56a038;arcSize=15;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="515" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ⑧ Coding Agent -->
+        <mxCell id="step8" value="&lt;b&gt;⑧ Coding Agent&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;差し戻し指摘を&lt;br&gt;自動修正&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="640" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ⑨ Drift Detection -->
+        <mxCell id="step9" value="&lt;b&gt;⑨ Drift Detection&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;cron で差分検出 → Issue&lt;br&gt;→ Coding Agent で修正&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="640" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- リモートの矢印 -->
+        <mxCell id="arr6-7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="step6" target="step7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr7-merge" value="承認" style="edgeStyle=orthogonalEdgeStyle;fontStyle=1;fontSize=10;" edge="1" source="step7" target="merge" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr7-8" value="差し戻し" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontStyle=1;fontSize=10;strokeColor=#cc0000;fontColor=#cc0000;" edge="1" source="step7" target="step8" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr8-6" value="再 CI" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontStyle=1;fontSize=10;curved=1;strokeColor=#666666;" edge="1" source="step8" target="step6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Drift → step6 ループ -->
+        <mxCell id="arr9-6" value="修正 PR" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;fontStyle=1;fontSize=10;curved=1;strokeColor=#999999;fontColor=#999999;dashed=1;" edge="1" source="step9" target="step6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 役割ラベル -->
+        <mxCell id="actor-auto" value="🔄 自動" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="600" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-copilot" value="🤖 Copilot" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="165" y="600" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-reviewer" value="👨‍💻 レビューア" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="600" width="100" height="30" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,26 @@
+# プロジェクト名
+project_name = "myapp"
+
+# 環境名
+environment = "dev"
+
+# Azure リージョン
+location = "japaneast"
+
+# VNet アドレス空間
+vnet_address_space = ["10.0.0.0/16"]
+
+# App Service Plan の SKU
+app_service_sku = "B1"
+
+# .NET ランタイムバージョン
+dotnet_version = "8.0"
+
+# SQL Server 管理者ログイン名（実際の値は環境変数 TF_VAR_sql_admin_login で設定）
+# sql_admin_login = ""
+
+# SQL Server 管理者パスワード（実際の値は環境変数 TF_VAR_sql_admin_password で設定）
+# sql_admin_password = ""
+
+# SQL Database の SKU
+sql_database_sku = "S0"

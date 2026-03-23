@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" agent="agent" version="26.0.0">
+  <diagram name="review" id="review">
+    <mxGraphModel dx="900" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="500" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- PR 作成 -->
+        <mxCell id="pr" value="&lt;b&gt;PR 作成&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=20;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="320" y="20" width="160" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Copilot Code Review -->
+        <mxCell id="copilot-review" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="100" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="copilot-review-title" value="&lt;b&gt;🤖 Copilot Code Review（自動）&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="270" y="105" width="260" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-item1" value="命名規則チェック" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="215" y="140" width="115" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-item2" value="セキュリティパターン" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="342" y="140" width="115" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-item3" value="ベストプラクティス" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="470" y="140" width="115" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-note" value="&lt;font style=&quot;font-size:9px&quot;&gt;copilot-instructions.md + Skills に基づく&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="270" y="178" width="260" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 人間レビューア -->
+        <mxCell id="human-review" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="260" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="human-review-title" value="&lt;b&gt;👨‍💻 人間レビューア（手動）&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="280" y="265" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="hr-item1" value="アーキテクチャ判断" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="215" y="300" width="115" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="hr-item2" value="ビジネスロジック妥当性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="342" y="300" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="hr-item3" value="最終判断" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="484" y="300" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="hr-note" value="&lt;font style=&quot;font-size:9px&quot;&gt;Copilot の指摘に対する最終判断を含む&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="270" y="340" width="260" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 承認 / 差し戻し -->
+        <mxCell id="approve" value="&lt;b&gt;✅ 承認&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b9e0a5;strokeColor=#56a038;arcSize=20;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="220" y="430" width="140" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" value="&lt;b&gt;🔄 差し戻し&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;arcSize=20;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="430" width="140" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 矢印 -->
+        <mxCell id="arr-pr-cr" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="pr" target="copilot-review" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr-cr-hr" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="copilot-review" target="human-review" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr-hr-approve" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="human-review" target="approve" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr-hr-reject" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="human-review" target="reject" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

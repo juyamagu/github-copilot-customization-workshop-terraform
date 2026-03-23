@@ -1,0 +1,20 @@
+{
+    "name": "copilot-customization-terraform-workshop",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "docs:dev": "vitepress dev docs",
+        "docs:build": "vitepress build docs",
+        "docs:preview": "vitepress preview docs",
+        "lint": "textlint docs/",
+        "lint:fix": "textlint --fix docs/"
+    },
+    "devDependencies": {
+        "textlint": "^15.5.2",
+        "textlint-filter-rule-comments": "^1.3.0",
+        "textlint-filter-rule-node-types": "^1.1.0",
+        "textlint-rule-preset-ja-technical-writing": "^12.0.2",
+        "textlint-rule-preset-jtf-style": "^3.0.3",
+        "vitepress": "^1.6.3"
+    }
+}

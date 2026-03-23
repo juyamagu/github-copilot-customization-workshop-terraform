@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" agent="agent" version="26.0.0">
+  <diagram name="coding-agent" id="coding-agent">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="620" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 差し戻し -->
+        <mxCell id="reject" value="&lt;b&gt;PR 差し戻し&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Changes Requested&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;arcSize=15;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="20" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 開発者が依頼 -->
+        <mxCell id="request" value="&lt;b&gt;👨‍💻 開発者が PR コメントで依頼&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;@copilot レビュー指摘を修正して。&lt;br&gt;命名規則を合わせ、Key Vault の&lt;br&gt;network_acls を Deny に変更して。&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="240" y="110" width="320" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Coding Agent 修正 -->
+        <mxCell id="agent" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="230" width="400" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-title" value="&lt;b&gt;🤖 Coding Agent が修正を実施&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="280" y="235" width="240" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-item1" value="copilot-instructions.md&lt;br&gt;のルールを参照" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="215" y="270" width="170" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-item2" value="security-auditor&lt;br&gt;スキルを活用" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="270" width="170" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-note" value="&lt;font style=&quot;font-size:9px&quot;&gt;リモート環境でリポジトリをクローンし自律的に修正&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="270" y="315" width="260" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 修正コミット -->
+        <mxCell id="commit" value="&lt;b&gt;修正コミットを PR にプッシュ&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;arcSize=15;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="380" width="260" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- CI 再実行 -->
+        <mxCell id="ci" value="&lt;b&gt;CI 再実行（GitHub Actions）&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;fmt / validate / tflint / trivy&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="260" y="465" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 再レビュー → 承認 → マージ -->
+        <mxCell id="merge" value="&lt;b&gt;再レビュー → 承認 → ✅ マージ&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b9e0a5;strokeColor=#56a038;arcSize=15;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="270" y="555" width="260" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 矢印 -->
+        <mxCell id="arr1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="reject" target="request" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="request" target="agent" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr3" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="agent" target="commit" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr4" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="commit" target="ci" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr5" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;" edge="1" source="ci" target="merge" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
